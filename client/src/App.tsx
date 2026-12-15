@@ -1,17 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SafeAreaTopScrim, setFailureNoticeText } from "@hatch/space-sdk/client";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
-import { api, type ApiResponse } from "./api";
-import kampusImg from "./assets/universitas-alma-ata.jpeg";
-
-const FIELDS = actionFields<typeof Actions>();
-
-type User = NonNullable<ApiResponse<typeof api, "login">["user"]>;
-type Room = ApiResponse<typeof api, "listRooms">["rooms"][number];
-type Booking = ApiResponse<typeof api, "listMyBookings">["bookings"][number];
-type Notif = ApiResponse<typeof api, "listNotifications">["notifications"][number];
+import { api, type Booking, type HomeData, type Notif, type Room, type User } from "./api";
+import kampusImg from "./assets/kampus";
 type RoomStatus = Room["status"];
 type Tab = "beranda" | "jadwal" | "ruangan" | "profil";
 type Overlay = "none" | "pesan" | "konfirmasi" | "sukses" | "notifikasi";
@@ -318,7 +308,6 @@ function AuthScreen({ onLogin }: { onLogin: (u: User) => void }) {
         className="absolute inset-0 h-full w-full scale-105 object-cover object-[58%_center] blur-[2px]"
       />
       <div className="absolute inset-0 bg-[#d7e6f2]/30" />
-      <SafeAreaTopScrim backgroundColor="transparent" />
       <main className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-safe pt-16 sm:pt-24">
         <div className="anim-rise">
           <h1 className="text-center text-[22px] font-extrabold leading-tight text-[#12283e] min-[400px]:text-[26px]">
@@ -336,7 +325,7 @@ function AuthScreen({ onLogin }: { onLogin: (u: User) => void }) {
                   <Icon name="user" size={19} />
                 </span>
                 <input
-                  {...FIELDS.register.name}
+                  name="name" autoComplete="name"
                   aria-label="Nama lengkap"
                   placeholder="Nama lengkap"
                   value={name}
@@ -349,7 +338,7 @@ function AuthScreen({ onLogin }: { onLogin: (u: User) => void }) {
                   <Icon name="landmark" size={19} />
                 </span>
                 <input
-                  {...FIELDS.register.prodi}
+                  name="prodi"
                   aria-label="Program studi"
                   placeholder="Program studi (mis. Sistem Informasi)"
                   value={prodi}
@@ -364,7 +353,7 @@ function AuthScreen({ onLogin }: { onLogin: (u: User) => void }) {
               <Icon name="user" size={19} />
             </span>
             <input
-              {...FIELDS.login.nim}
+              name="nim"
               aria-label="NIM / Username"
               placeholder="NIM / Username"
               autoComplete="username"
@@ -388,7 +377,7 @@ function AuthScreen({ onLogin }: { onLogin: (u: User) => void }) {
                   placeholder="Password saat ini"
                   type={showPw ? "text" : "password"}
                   autoComplete="current-password"
-                  {...FIELDS.resetPassword.currentPassword}
+                  name="currentPassword"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   className={`${inputCls} border-0 pl-11 shadow-sm`}
@@ -405,7 +394,7 @@ function AuthScreen({ onLogin }: { onLogin: (u: User) => void }) {
               placeholder={mode === "lupa" ? "Password baru" : "Password"}
               type={showPw ? "text" : "password"}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
-              {...FIELDS.login.password}
+              name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={`${inputCls} border-0 pl-11 pr-12 shadow-sm`}
@@ -793,11 +782,6 @@ export function App() {
     }
   });
 
-  useEffect(() => {
-    setFailureNoticeText((_error, message) =>
-      message ? `Terjadi kesalahan: ${message}` : "Terjadi kesalahan. Silakan coba lagi.",
-    );
-  }, []);
 
   function handleLogin(u: User) {
     localStorage.setItem("krk-user", JSON.stringify(u));
@@ -987,7 +971,7 @@ function MainApp({
                   <Icon name="search" size={20} />
                 </span>
                 <input
-                  {...FIELDS.listRooms.search}
+                  name="search" type="search"
                   aria-label="Cari ruangan"
                   placeholder="Cari ruangan…"
                   value={search}
@@ -1191,7 +1175,7 @@ function Dashboard({
   onSchedule,
 }: {
   user: User;
-  home: ApiResponse<typeof api, "getHome"> | undefined;
+  home: HomeData | undefined;
   loading: boolean;
   unread: number;
   buildings: string[];
@@ -1269,7 +1253,7 @@ function Dashboard({
               <Icon name="search" size={20} />
             </span>
             <input
-              {...FIELDS.listRooms.search}
+              name="search" type="search"
               aria-label="Cari nama ruangan, gedung"
               placeholder="Cari nama ruangan, gedung…"
               value={q}
@@ -1748,7 +1732,7 @@ function BookingForm({
             </label>
             <textarea
               id="bk-note"
-              {...FIELDS.createBooking.note}
+              name="note"
               rows={3}
               placeholder="Contoh: Rapat koordinasi tim…"
               value={note}
@@ -2295,20 +2279,20 @@ function ProfileSubScreen({
               <label htmlFor="pf-name" className={labelCls}>
                 Nama Lengkap
               </label>
-              <input id="pf-name" {...FIELDS.updateProfile.name} value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
+              <input id="pf-name" name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
             </div>
             <div>
               <label htmlFor="pf-prodi" className={labelCls}>
                 Program Studi
               </label>
-              <input id="pf-prodi" {...FIELDS.updateProfile.prodi} value={prodi} onChange={(e) => setProdi(e.target.value)} className={inputCls} />
+              <input id="pf-prodi" name="prodi" value={prodi} onChange={(e) => setProdi(e.target.value)} className={inputCls} />
             </div>
             <div>
               <label htmlFor="pf-email" className={labelCls}>
                 Email
               </label>
               <input
-                {...FIELDS.updateProfile.email}
+                name="email" autoComplete="email"
                 id="pf-email"
                 type="email"
                 placeholder="nama@kampus.ac.id"
@@ -2322,7 +2306,7 @@ function ProfileSubScreen({
                 Nomor Telepon
               </label>
               <input
-                {...FIELDS.updateProfile.phone}
+                name="phone" autoComplete="tel"
                 id="pf-phone"
                 type="tel"
                 placeholder="08xxxxxxxxxx"

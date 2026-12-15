@@ -1,7 +1,7 @@
 node_modules/
 dist/
 *.tsbuildinfo
-.bun-cache/
+.vercel/
 
 # Database lokal & file runtime (jangan ikut ke repo)
 app.db
@@ -11,3 +11,5 @@ blobs/
 
 .env
 .env.*
+
+.tsbuildinfo*

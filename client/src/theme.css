@@ -1,6 +1,5 @@
 /* Font dimuat di main.tsx (paket Fontsource) agar file woff2 ikut terbundel */
 @import "tailwindcss";
-@import "tailwindcss-safe-area";
 
 @theme {
   --text-xs: 12px;
@@ -174,4 +173,12 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   .anim-rise, .anim-pop, .anim-sheet { animation: none; }
+}
+
+/* Safe-area utilitas (pengganti paket tailwindcss-safe-area) */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
