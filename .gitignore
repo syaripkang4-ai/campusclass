@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.bun-cache/
+
+# Database lokal & file runtime (jangan ikut ke repo)
+app.db
+app.db-shm
+app.db-wal
+blobs/
+
+.env
+.env.*

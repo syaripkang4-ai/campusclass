@@ -1,0 +1,177 @@
+/* Font dimuat di main.tsx (paket Fontsource) agar file woff2 ikut terbundel */
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  /* Font: Plus Jakarta Sans untuk teks/UI, Bricolage Grotesque untuk judul & angka besar */
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Plus Jakarta Sans Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #d9edf7;
+  --bg-soft: #e6f2f8;
+  --surface: #ffffff;
+  --surface-soft: #eef2f5;
+  --text: #173f63;
+  --ink: #12283e;
+  --dim: #52748f;
+  --border: #c9dcea;
+  --accent: #173f63;
+  --btn: #b9c9d8;
+  --btn-ink: #12283e;
+  --mint: #bfe8d8;
+  --mint-ink: #14532d;
+  --yellow: #ffc400;
+  --yellow-ink: #4a3800;
+  --cyan: #29b6e8;
+  --danger: #c0392b;
+  --radius: 14px;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #12202e;
+  --bg-soft: #1a2c3d;
+  --surface: #22364a;
+  --surface-soft: #2a4259;
+  --text: #dcebf7;
+  --ink: #eef6fd;
+  --dim: #9db8cf;
+  --border: #33506c;
+  --accent: #dcebf7;
+  --btn: #3d5f80;
+  --btn-ink: #eef6fd;
+  --mint: #1e5c46;
+  --mint-ink: #c9f2e2;
+  --yellow: #b98a00;
+  --yellow-ink: #fff3cf;
+}
+
+body {
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+}
+
+/* Judul memakai font display agar tampilan lebih berkarakter */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/*
+ * Background halaman selain login: gradasi langit kampus
+ * (biru muda -> mint -> hangat) dengan pola titik halus dan
+ * pendaran warna di sudut, menggantikan abu-abu polos sebelumnya.
+ */
+.app-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(110% 55% at 88% -8%, rgba(41, 182, 232, 0.5), rgba(41, 182, 232, 0) 55%),
+    radial-gradient(95% 50% at -12% 2%, rgba(127, 214, 181, 0.6), rgba(127, 214, 181, 0) 55%),
+    radial-gradient(75% 42% at 55% 112%, rgba(255, 196, 0, 0.3), rgba(255, 196, 0, 0) 62%),
+    radial-gradient(rgba(23, 63, 99, 0.1) 1.2px, rgba(23, 63, 99, 0) 1.35px),
+    linear-gradient(180deg, #aed9f2 0%, #d3ecf8 32%, #e2f2ec 66%, #eef6f1 100%);
+  background-size: auto, auto, auto, 22px 22px, auto;
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+}
+
+/*
+ * Background dashboard: zona atas navy pekat bergradasi ke cyan lalu
+ * menyatu ke latar terang, sehingga banner, statistik, dan pencarian
+ * tampil menonjol di atasnya.
+ */
+.dashboard-bg {
+  background-color: #0d2f4f;
+  background-image:
+    radial-gradient(90% 38% at 92% 0%, rgba(41, 182, 232, 0.55), rgba(41, 182, 232, 0) 58%),
+    radial-gradient(80% 34% at -10% 6%, rgba(30, 158, 117, 0.5), rgba(30, 158, 117, 0) 58%),
+    radial-gradient(70% 30% at 50% 108%, rgba(255, 196, 0, 0.26), rgba(255, 196, 0, 0) 62%),
+    radial-gradient(rgba(255, 255, 255, 0.13) 1.2px, rgba(255, 255, 255, 0) 1.35px),
+    linear-gradient(
+      180deg,
+      #08263f 0%,
+      #0d3a5f 240px,
+      #17608f 430px,
+      #7fb8d4 600px,
+      #d9eef6 760px,
+      #e9f4ef 100%
+    );
+  background-size: auto, auto, auto, 22px 22px, auto;
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+}
+
+/* Mode gelap: gradasi yang sama dalam versi malam */
+.dark .app-bg {
+  background-color: #0e1c29;
+  background-image:
+    radial-gradient(110% 55% at 88% -8%, rgba(27, 143, 196, 0.4), rgba(27, 143, 196, 0) 55%),
+    radial-gradient(95% 50% at -12% 2%, rgba(30, 158, 117, 0.34), rgba(30, 158, 117, 0) 55%),
+    radial-gradient(75% 42% at 55% 112%, rgba(217, 164, 0, 0.18), rgba(217, 164, 0, 0) 62%),
+    radial-gradient(rgba(220, 235, 247, 0.08) 1.2px, rgba(220, 235, 247, 0) 1.35px),
+    linear-gradient(180deg, #10283d 0%, #122636 38%, #142a33 72%, #16262b 100%);
+  background-size: auto, auto, auto, 22px 22px, auto;
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+}
+
+.dark .dashboard-bg {
+  background-color: #081c2e;
+  background-image:
+    radial-gradient(90% 38% at 92% 0%, rgba(27, 143, 196, 0.5), rgba(27, 143, 196, 0) 58%),
+    radial-gradient(80% 34% at -10% 6%, rgba(30, 158, 117, 0.42), rgba(30, 158, 117, 0) 58%),
+    radial-gradient(70% 30% at 50% 108%, rgba(217, 164, 0, 0.18), rgba(217, 164, 0, 0) 62%),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.2px, rgba(255, 255, 255, 0) 1.35px),
+    linear-gradient(
+      180deg,
+      #06182a 0%,
+      #0a2a47 240px,
+      #11476e 430px,
+      #2c5a78 600px,
+      #173144 760px,
+      #14262e 100%
+    );
+  background-size: auto, auto, auto, 22px 22px, auto;
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.85); }
+  60% { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.anim-rise { animation: rise 0.45s ease both; }
+.anim-pop { animation: pop 0.45s ease both; }
+.anim-sheet { animation: sheet-up 0.3s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-pop, .anim-sheet { animation: none; }
+}
